@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Opportunities">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Stage"
+                        value={stageFilter}
+                        options={stageFilterOptions}
+                        onchange={handleStageChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-text-align_right slds-m-top_small slds-m-top_medium">
+                    <lightning-button label="Refresh" onclick={handleRefresh}></lightning-button>
+                    <template lwc:if={showSaveButton}>
+                        <lightning-button class="slds-m-left_small" variant="brand" label="Save" onclick={handleSave}></lightning-button>
+                    </template>
+                </div>
+            </div>
+
+            <div class="slds-m-bottom_small">
+                <span class="slds-text-title">Total Opportunities:</span>
+                <span class="slds-m-left_x-small">{totalCount}</span>
+                <span class="slds-text-title slds-m-left_large">Total Amount:</span>
+                <lightning-formatted-number class="slds-m-left_x-small" value={totalAmount} format-style="currency"></lightning-formatted-number>
+            </div>
+
+            <lightning-datatable
+                key-field="Id"
+                data={rows}
+                columns={columns}
+                draft-values={draftValues}
+                onsave={handleSave}
+                oncancel={handleCancel}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>
